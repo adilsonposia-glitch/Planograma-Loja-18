@@ -96,6 +96,7 @@
     }
     .indicadores-capa .rotulo { font-size: 11px; color: var(--tinta-suave); }
     .indicadores-capa .valor { font-family: Outfit, sans-serif; font-weight: 800; font-size: 22px; color: var(--verde-texto); }
+    .indicadores-capa .nota { font-size: 10px; color: var(--tinta-suave); margin-top: 2px; }
     .btn-entrada {
       margin-top: 16px;
       align-self: center;
@@ -279,7 +280,7 @@
       - GO-09 (topo) → GO-01 (base) no centro; GB à direita
       - MM pontos extras entre GO e BR; BR-01/02/05 + BA (parede bebidas) inferior esquerdo
       - MH-01…12 hortifruti inferior centro; MS mesas salgados; EX-01 entrada
-      - Check-outs em coluna vertical à direita
+      - Check-outs em coluna à direita: 9 atendidos + 5 self (14 no total)
       Fonte: Excel 09-09-26 / Mercadológico-LJ01 (Cortes ignorado)
     -->
     <div class="plan-wrap">
@@ -291,7 +292,7 @@
           <div class="ind"><div class="rotulo">Equipamentos</div><div class="valor"><span data-contar="57" data-casas="0">57</span></div></div>
           <div class="ind"><div class="rotulo">Módulos</div><div class="valor"><span data-contar="421" data-casas="0">421</span></div></div>
           <div class="ind"><div class="rotulo">Prateleiras</div><div class="valor"><span data-contar="1519" data-casas="0">1.519</span></div></div>
-          <div class="ind"><div class="rotulo">Check-outs</div><div class="valor"><span data-contar="16" data-casas="0">16</span></div></div>
+          <div class="ind"><div class="rotulo">Check-outs</div><div class="valor"><span data-contar="14" data-casas="0">14</span></div><div class="nota">9 atendidos · 5 self</div></div>
         </div>
         <p>Acesse o plano completo no botão abaixo. Fonte: Excel 09-09-26, aba Mercadológico-LJ01.</p>
         <p>Bom trabalho!</p>
@@ -301,8 +302,8 @@
           Jefferson Portilho
         </p>
         <div class="btn-row">
-          <a class="btn-entrada" href="index.html?v=lj01-0909-26-novid">Entrada</a>
-          <a class="btn-briefing" href="briefing.html?v=lj01-0909-26-novid">Especificação</a>
+          <a class="btn-entrada" href="index.html?v=lj01-0909-26-pdv14">Entrada</a>
+          <a class="btn-briefing" href="briefing.html?v=lj01-0909-26-pdv14">Especificação</a>
         </div>
       </aside>
       <svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg">
@@ -431,7 +432,8 @@
 
         <!-- ===== CHECK-OUTS ===== -->
         <g id="checkouts">
-          <text class="zone-hint" x="830" y="70">Check-outs</text>
+          <text class="zone-hint" x="830" y="58">PDV 01–09</text>
+          <text class="zone-hint" x="830" y="338">Self 01–05</text>
           <g id="co-list"></g>
         </g>
 
@@ -456,6 +458,8 @@
       <span><i class="sw" style="background:#d6b89c"></i>EC carvão</span>
       <span><i class="sw" style="background:#fef3c7"></i>EX</span>
       <span><i class="sw" style="background:#cfe6f2"></i>Balcões</span>
+      <span><i class="sw" style="background:#ecfdf5"></i>PDV</span>
+      <span><i class="sw" style="background:#FCE9E8"></i>Self</span>
     </div>
     <footer class="rodape">
       <div class="placa"><img class="assinatura" src="assets/logo_adilson_baptista.jpeg" alt="Adilson Baptista — Inteligência de negócio"></div>
@@ -464,14 +468,20 @@
   </div>
   </div>
   <script>
-    // Check-outs 01–16 em coluna (direita da área de vendas)
+    // 14 check-outs: 9 atendidos + 5 self (direita da área de vendas)
     const g = document.getElementById("co-list");
-    for (let i = 1; i <= 16; i++) {
-      const y = 80 + (i - 1) * 30;
-      const id = String(i).padStart(2, "0");
+    const CONV = 9;
+    const SELF = 5;
+    for (let i = 1; i <= CONV + SELF; i++) {
+      const y = 68 + (i - 1) * 30 + (i > CONV ? 14 : 0);
+      const isSelf = i > CONV;
+      const id = String(isSelf ? i - CONV : i).padStart(2, "0");
+      const fill = isSelf ? "#FCE9E8" : "#ecfdf5";
+      const stroke = isSelf ? "#DB3129" : "#059669";
+      const label = isSelf ? "S" + id : id;
       g.innerHTML += `
-        <rect class="unit" x="820" y="${y}" width="48" height="22" rx="2" fill="#ecfdf5" stroke="#059669"/>
-        <text class="lbl lbl-sm" x="844" y="${y + 11}">${id}</text>`;
+        <rect class="unit" x="820" y="${y}" width="48" height="22" rx="2" fill="${fill}" stroke="${stroke}"/>
+        <text class="lbl lbl-sm" x="844" y="${y + 11}">${label}</text>`;
     }
 
     // Escala a capa original 1600×900 para caber inteira na tela
@@ -487,6 +497,6 @@
       window.addEventListener("resize", resize);
     })();
   </script>
-  <script src="smkt.js?v=lj01-0909-26-novid"></script>
+  <script src="smkt.js?v=lj01-0909-26-pdv14"></script>
 </body>
 </html>
