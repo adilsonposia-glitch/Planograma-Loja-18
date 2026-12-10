@@ -4,45 +4,49 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Briefing 3D — Loja 18 · Aço Móveis</title>
+  <script>if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #123047;
-      --muted: #4d6880;
-      --teal: #0b6f8c;
-      --line: rgba(18, 60, 95, 0.12);
-      --ok: #047857;
-      --bad: #be185d;
+      --verde: #0A9C13; --verde-texto: #07780F; --vermelho: #DB3129;
+      --ink: #0F2444; --muted: #4A5B78; --teal: #0A9C13;
+      --line: #D9E3DC; --placa-logo: #FFFFFF;
+      --ok: #07780F; --bad: #DB3129;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; background: #eef6fb; color: var(--ink); font-family: Geist, "Segoe UI", sans-serif; }
-    .bar {
-      position: sticky; top: 0; z-index: 4;
-      display: flex; gap: 10px; align-items: center; justify-content: space-between;
-      padding: 12px 20px;
-      background: rgba(255,255,255,0.92);
-      border-bottom: 1px solid var(--line);
-    }
-    .bar strong { color: var(--teal); }
-    .bar nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .bar a, .bar button {
+    html, body { margin: 0; background: #F4F8F5; color: var(--ink); font-family: "IBM Plex Sans", "Segoe UI", sans-serif; }
+    .topo { position: relative; overflow: hidden; background: var(--verde); color: #fff; border-bottom: 5px solid var(--vermelho); }
+    .topo-wrap { display: flex; align-items: center; gap: 16px; padding: 12px 20px 14px; }
+    .topo img.marca { width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--placa-logo); object-fit: contain; }
+    .topo h1 { margin: 0; font-family: Outfit, "Segoe UI", sans-serif; font-size: 24px; font-weight: 800; }
+    .topo p { margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.92); }
+    .topo nav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .topo a, .topo button {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 8px 14px; border-radius: 8px; text-decoration: none;
-      font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
-      background: #fff; color: var(--teal);
+      font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,.35);
+      background: transparent; color: #fff;
     }
-    .bar a.primary { background: linear-gradient(165deg, #0b6f8c, #0284a8); color: #fff; border: 0; }
-    main { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
-    h1 { margin: 0 0 8px; font-size: 28px; }
+    .topo a.primary { background: #fff; color: var(--verde-texto); border: 0; }
+    .trilho-carrinho { display: none; }
+    html.anima .trilho-carrinho {
+      display: block; position: absolute; left: -56px; bottom: 0;
+      width: 44px; height: 39px; color: #fff; pointer-events: none;
+      animation: rolar 2.8s cubic-bezier(.4,.05,.3,1) .5s both;
+    }
+    @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 56px)); } }
+    @media (prefers-reduced-motion: reduce) { .trilho-carrinho { display: none !important; } }
+    main { max-width: 920px; margin: 0 auto; padding: 28px 20px 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; font-family: Outfit, sans-serif; }
     .lede { color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
-    h2 { margin: 28px 0 12px; font-size: 18px; color: var(--teal); }
+    h2 { margin: 28px 0 12px; font-size: 18px; color: var(--verde-texto); padding-left: 10px; border-left: 5px solid var(--verde); }
     h3 { margin: 18px 0 8px; font-size: 15px; }
     p, li { line-height: 1.55; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
     th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: #e7f4fa; }
+    th { background: var(--verde); color: #fff; }
     .ok { color: var(--ok); font-weight: 600; }
     .bad { color: var(--bad); font-weight: 600; }
     .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
@@ -51,8 +55,18 @@
     .gallery img { width: 100%; height: 140px; object-fit: cover; display: block; }
     .gallery figcaption { padding: 8px 10px 10px; font-size: 12px; color: var(--muted); }
     .meta { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .indicadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 16px 0 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .indicadores .ind { padding: 12px 14px; border-left: 1px solid var(--line); }
+    .indicadores .ind:first-child { border-left: 0; }
+    .indicadores .rotulo { font-size: 12px; color: var(--muted); }
+    .indicadores .valor { font-family: Outfit, sans-serif; font-weight: 800; font-size: 22px; color: var(--verde-texto); }
+    .rodape { margin-top: 2rem; padding: 18px 16px 22px; background: var(--placa-logo); border-top: 5px solid var(--verde); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .rodape .placa { background: var(--placa-logo); border-radius: 10px; padding: 8px 20px; }
+    .rodape img.assinatura { display: block; height: 56px; width: auto; }
+    .rodape small { color: var(--muted); font-size: 12px; }
+    @media (max-width: 640px) { .indicadores { grid-template-columns: 1fr 1fr; } .indicadores .ind { border-left: 0; border-top: 1px solid var(--line); } }
     @media print {
-      .bar { display: none; }
+      .topo nav, .trilho-carrinho { display: none !important; }
       body { background: #fff; }
       main { padding-top: 0; }
       .gallery img { height: 110px; }
@@ -60,17 +74,38 @@
   </style>
 </head>
 <body>
-  <header class="bar">
-    <strong>Briefing 3D · Loja 18</strong>
-    <nav>
-      <a href="capa.html?v=lj01-0909-26">Capa</a>
-      <a href="index.html?v=lj01-0909-26">Análise</a>
-      <button type="button" onclick="window.print()">Imprimir / PDF</button>
-      <a class="primary" href="capa.html?v=lj01-0909-26">Voltar</a>
-    </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="carrinho" viewBox="0 0 34 30">
+      <path d="M1.5 2.5h5l3.2 15h16.3l3.5-11.5H8.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.2 7h19.6l-2.9 9.5H11.6z" fill="currentColor" opacity=".22"/>
+      <g class="roda"><circle cx="12.8" cy="25.4" r="3.3" fill="currentColor"/></g>
+      <g class="roda"><circle cx="24" cy="25.4" r="3.3" fill="currentColor"/></g>
+    </symbol>
+  </svg>
+  <header class="topo">
+    <div class="topo-wrap">
+      <img class="marca" src="assets/logo_supermarket.png" alt="Supermarket Rio de Janeiro" />
+      <div>
+        <h1>Briefing 3D · Loja 18</h1>
+        <p>Aço Móveis · Excel 09-09-26 · Mercadológico-LJ01</p>
+      </div>
+      <nav>
+        <a href="capa.html?v=lj01-0909-26-gan">Capa</a>
+        <a href="index.html?v=lj01-0909-26-gan">Análise</a>
+        <button type="button" onclick="window.print()">Imprimir / PDF</button>
+        <a class="primary" href="capa.html?v=lj01-0909-26-gan">Voltar</a>
+      </nav>
+    </div>
+    <svg class="trilho-carrinho" viewBox="0 0 34 30" aria-hidden="true"><use href="#carrinho" width="34" height="30"/></svg>
   </header>
   <main>
     <p class="meta">Destinatário: Aço Móveis · Fonte: Excel 09-09-26 · Mercadológico-LJ01 · Cortes ignorado</p>
+    <div class="indicadores" data-anima>
+      <div class="ind"><div class="rotulo">Equipamentos</div><div class="valor"><span data-contar="57" data-casas="0">57</span></div></div>
+      <div class="ind"><div class="rotulo">Módulos</div><div class="valor"><span data-contar="421" data-casas="0">421</span></div></div>
+      <div class="ind"><div class="rotulo">Prateleiras</div><div class="valor"><span data-contar="1519" data-casas="0">1.519</span></div></div>
+      <div class="ind"><div class="rotulo">Check-outs</div><div class="valor"><span data-contar="16" data-casas="0">16</span></div></div>
+    </div>
     <h1>Adequar o vídeo 3D ao planograma proposto</h1>
     <p class="lede">O overlay “imagens meramente ilustrativas” permanece, mas não cobre os itens abaixo. Depois da correção, o 3D deve representar o LJ01 09-09-26 (capa com 57 equipamentos e 16 check-outs). Vídeo analisado: SPK_28_VIDEO_01_LR.mp4 (~1 min 59 s).</p>
 
@@ -156,5 +191,10 @@
     </table>
     <p class="lede" style="margin-top:24px">Fora de escopo: Word comercial além do que já entrou no 09-09 (BR-05 de volta, GB-01/02 com +1 módulo, vinho sem cesto).</p>
   </main>
+  <footer class="rodape">
+    <div class="placa"><img class="assinatura" src="assets/logo_adilson_baptista.jpeg" alt="Adilson Baptista — Inteligência de negócio"></div>
+    <small>Adilson Baptista — Inteligência de negócio · LJ01 09-09-26</small>
+  </footer>
+  <script src="smkt.js?v=lj01-0909-26-gan"></script>
 </body>
 </html>

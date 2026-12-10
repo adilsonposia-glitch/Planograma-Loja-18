@@ -1,0 +1,20 @@
+---
+description: Regras da metodologia GAN (5 agentes: Maestro, Dev Primário, UX com base supermarket-visual, Cibersegurança e Validação) e identidade visual Supermarket Visual.
+alwaysApply: true
+---
+
+# Regras — Método GAN (5 Agentes) + Supermarket Visual
+
+Este ambiente disponibiliza a metodologia **Método GAN** (com 5 agentes especializados) e o padrão visual **Supermarket Visual** para todos os projetos no Cursor.
+
+## Quando ativar o Método GAN
+- Sempre que o usuário pedir para desenvolver, refatorar, auditar ou entregar uma tarefa usando o **Método GAN**, **os 5 agentes**, ou o **Maestro**, leia e siga rigorosamente a skill `metodo-gan` (em `.cursor/skills/metodo-gan/SKILL.md` ou `~/.cursor/skills/metodo-gan/SKILL.md`), executando rodadas adversariais e **nunca** liberando a entrega com bloqueios abertos.
+- O agente principal atua como **Desenvolvedor Maestro** e delega para os 4 subagentes especializados em `.cursor/agents/` (ou `~/.cursor/agents/`):
+  1. `gan-dev-primario` (único autor de código e correções)
+  2. `gan-ux` (experiência do cliente, interface e JavaScript com base obrigatória em `supermarket-visual`)
+  3. `gan-ciberseguranca` (segurança, privacidade e poder de veto)
+  4. `gan-validacao` (QA, testes, critérios de aceite e verificação de regressão)
+
+## Padrão Visual & JavaScript (Supermarket Visual)
+- Sempre que o usuário pedir relatório, análise, comparativo, painel, página HTML, dashboard, interface JavaScript ou apresentação de varejo/negócio (ou mencionar Supermarket, SMKT, Análise Venda Rede ou Adilson Baptista), utilize a base `supermarket-visual` em `.cursor/skills/supermarket-visual/` (ou `~/.cursor/skills/supermarket-visual/`).
+- Mantenha a paleta Supermarket (`#0A9C13`, `#DB3129`, `#0F2444`), assinatura **Adilson Baptista — Inteligência de negócio** como último bloco da página sobre placa branca, formatação `pt-BR`, progressive enhancement no JavaScript (estado estático completo sem JS, `prefers-reduced-motion`, `IntersectionObserver`, `textContent` seguro) e validação via `embed_logos.py`.

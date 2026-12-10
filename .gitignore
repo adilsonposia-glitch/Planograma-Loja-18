@@ -12,3 +12,11 @@ Logo ABB_files/
 # Excel locks / temp
 ~$*.xlsx
 *.xlk
+
+# Vídeo 3D > 100 MB (GitHub recusa); frames extraídos já cobrem o briefing
+SPK_28_VIDEO_01_LR.mp4
+*.mp4
+
+# Export Notion / cache de navegador
+Versão Final.html
+Versão Final_files/

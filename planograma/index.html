@@ -7,17 +7,36 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Planograma Loja 18 — Análise</title>
+  <script>if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=lj01-0909-26-gan" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="carrinho" viewBox="0 0 34 30">
+      <path d="M1.5 2.5h5l3.2 15h16.3l3.5-11.5H8.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.2 7h19.6l-2.9 9.5H11.6z" fill="currentColor" opacity=".22"/>
+      <g class="roda"><circle cx="12.8" cy="25.4" r="3.3" fill="currentColor"/></g>
+      <g class="roda"><circle cx="24" cy="25.4" r="3.3" fill="currentColor"/></g>
+    </symbol>
+  </svg>
+  <header class="topo">
+    <div class="topo-wrap">
+      <img class="marca" src="assets/logo_supermarket.png" alt="Supermarket Rio de Janeiro" />
+      <div>
+        <h1>Planograma Loja 18</h1>
+        <p>Supermarket Santa Cruz · 1º pavimento · Excel 09-09-26</p>
+      </div>
+    </div>
+    <svg class="trilho-carrinho" viewBox="0 0 34 30" aria-hidden="true"><use href="#carrinho" width="34" height="30"/></svg>
+  </header>
+  <div class="app-shell">
   <aside class="sidebar">
     <div class="brand">
-      <span class="material-symbols-outlined">storefront</span>
-      <span>Planogram Analytics</span>
+      <span>Análise</span>
     </div>
     <nav class="nav">
       <button class="active" data-nav="resumo"><span class="material-symbols-outlined">dashboard</span> Visão Geral</button>
@@ -66,9 +85,7 @@
 
     <div class="content">
       <section id="section-kpis" class="view-panel">
-        <div class="kpi-row" id="kpis"></div>
-        <img class="view-logo view-logo-abb" src="assets/logo-abb.jpeg" alt="" />
-        <img class="view-logo view-logo-bo" src="assets/logo-barraoeste.png" alt="" />
+        <div class="kpi-row" id="kpis" data-anima></div>
       </section>
 
       <section id="section-pecas" class="view-panel">
@@ -79,8 +96,6 @@
           </div>
         </div>
         <div class="pecas-board" id="pecasBoard"></div>
-        <img class="view-logo view-logo-abb" src="assets/logo-abb.jpeg" alt="" />
-        <img class="view-logo view-logo-bo" src="assets/logo-barraoeste.png" alt="" />
       </section>
 
       <section id="section-planta" class="board view-panel">
@@ -113,8 +128,6 @@
           </div>
           <div class="cat-list" id="catList"></div>
         </div>
-        <img class="view-logo view-logo-abb" src="assets/logo-abb.jpeg" alt="" />
-        <img class="view-logo view-logo-bo" src="assets/logo-barraoeste.png" alt="" />
       </section>
 
       <section id="section-gondolas" class="view-panel">
@@ -127,8 +140,6 @@
           </div>
         </div>
         <div class="gondola-grid" id="gondolaGrid"></div>
-        <img class="view-logo view-logo-abb" src="assets/logo-abb.jpeg" alt="" />
-        <img class="view-logo view-logo-bo" src="assets/logo-barraoeste.png" alt="" />
       </section>
 
       <section class="detail view-panel" id="detail">
@@ -139,10 +150,9 @@
           </div>
         </div>
         <div id="detailBody"></div>
-        <img class="view-logo view-logo-abb" src="assets/logo-abb.jpeg" alt="" />
-        <img class="view-logo view-logo-bo" src="assets/logo-barraoeste.png" alt="" />
       </section>
     </div>
+  </div>
   </div>
 
   <div class="help-overlay" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -271,7 +281,12 @@
     </div>
   </div>
 
-  <script src="data.test.js?v=lj01-0909-26"></script>
-  <script src="app.js?v=lj01-0909-26"></script>
+  <footer class="rodape">
+    <div class="placa"><img class="assinatura" src="assets/logo_adilson_baptista.jpeg" alt="Adilson Baptista — Inteligência de negócio"></div>
+    <small>Adilson Baptista — Inteligência de negócio · LJ01 09-09-26</small>
+  </footer>
+  <script src="data.test.js?v=lj01-0909-26-gan"></script>
+  <script src="app.js?v=lj01-0909-26-gan"></script>
+  <script src="smkt.js?v=lj01-0909-26-gan"></script>
 </body>
 </html>

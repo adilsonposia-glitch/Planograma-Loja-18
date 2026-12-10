@@ -1,16 +1,21 @@
 :root {
-  --bg: #e7f2fa;
-  --surface: #f3f8fc;
-  --surface-low: #eaf3f9;
+  --verde: #0A9C13;
+  --verde-texto: #07780F;
+  --vermelho: #DB3129;
+  --tinta: #0F2444;
+  --placa-logo: #FFFFFF;
+  --bg: #F4F8F5;
+  --surface: #FFFFFF;
+  --surface-low: #E8F5EA;
   --surface-container: #ffffff;
-  --surface-high: #d9e8f4;
+  --surface-high: #D9E3DC;
   --surface-highest: #c9dced;
-  --on-surface: #123047;
-  --on-variant: #4d6880;
-  --outline: rgba(18, 60, 95, 0.14);
-  --primary: #0b6f8c;
-  --primary-bright: #0284a8;
-  --primary-dim: #0e7490;
+  --on-surface: #0F2444;
+  --on-variant: #4A5B78;
+  --outline: #D9E3DC;
+  --primary: #0A9C13;
+  --primary-bright: #07780F;
+  --primary-dim: #07780F;
   --heatmap-green: #059669;
   --heatmap-yellow: #d97706;
   --heatmap-red: #dc2626;
@@ -30,7 +35,7 @@
   --ms: #ea580c;
   --mq: #f97316;
   --radius: 8px;
-  --font: "Geist", "Segoe UI", sans-serif;
+  --font: "IBM Plex Sans", "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Consolas", monospace;
 }
 
@@ -38,14 +43,81 @@
 html, body { margin: 0; min-height: 100%; }
 body {
   font-family: var(--font);
-  background:
-    radial-gradient(1200px 600px at 90% -10%, rgba(125, 198, 232, 0.45), transparent 55%),
-    radial-gradient(900px 500px at 0% 100%, rgba(170, 214, 240, 0.55), transparent 50%),
-    linear-gradient(165deg, #eef6fb 0%, #d9ebf7 48%, #e7f2fa 100%);
+  background: #F4F8F5;
   color: var(--on-surface);
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
+.app-shell {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.topo {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  background: var(--verde);
+  color: #fff;
+  border-bottom: 5px solid var(--vermelho);
+}
+.topo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px 14px;
+}
+.topo img.marca {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--placa-logo);
+  object-fit: contain;
+}
+.topo h1 {
+  margin: 0;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.topo p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(255,255,255,.92);
+}
+.trilho-carrinho { display: none; }
+html.anima .trilho-carrinho {
+  display: block;
+  position: absolute;
+  left: -56px;
+  bottom: 0;
+  width: 44px;
+  height: 39px;
+  color: #fff;
+  pointer-events: none;
+  animation: rolar 2.8s cubic-bezier(.4,.05,.3,1) .5s both;
+}
+@keyframes rolar { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 56px)); } }
+@media (prefers-reduced-motion: reduce) { .trilho-carrinho { display: none !important; } }
+.rodape {
+  flex: none;
+  margin-top: auto;
+  padding: 18px 16px 22px;
+  background: var(--placa-logo);
+  border-top: 5px solid var(--verde);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.rodape .placa { background: var(--placa-logo); border-radius: 10px; padding: 8px 20px; }
+.rodape img.assinatura { display: block; height: 56px; width: auto; max-width: 100%; }
+.rodape small { color: var(--on-variant); font-size: 12px; }
 
 /* Sidebar */
 .sidebar {
@@ -57,20 +129,21 @@ body {
   flex-direction: column;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100%;
+  max-height: calc(100vh - 160px);
   backdrop-filter: blur(14px);
 }
 .brand {
-  height: 64px;
+  height: 56px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 20px;
   border-bottom: 1px solid var(--outline);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--verde-texto);
+  background: #fff;
 }
-.brand .material-symbols-outlined { color: var(--primary-bright); }
 .nav { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .nav button {
   all: unset;
@@ -83,10 +156,10 @@ body {
   cursor: pointer;
   font-size: 14px;
 }
-.nav button:hover { background: rgba(2, 132, 168, 0.08); color: var(--on-surface); }
+.nav button:hover { background: #E8F5EA; color: var(--on-surface); }
 .nav button.active {
-  background: rgba(2, 132, 168, 0.14);
-  color: var(--primary-bright);
+  background: #E8F5EA;
+  color: var(--verde-texto);
 }
 .nav button .material-symbols-outlined { font-size: 20px; }
 .sidebar-foot {
@@ -182,11 +255,11 @@ body {
   font-weight: 700;
 }
 .kpi .value {
-  font-family: var(--mono);
+  font-family: Outfit, "Segoe UI", sans-serif;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--primary);
+  color: var(--verde-texto);
 }
 .kpi .hint { font-size: 12px; color: var(--on-variant); }
 

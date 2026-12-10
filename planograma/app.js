@@ -71,23 +71,24 @@
     const c = s.contagem;
     const goPrat = DATA.gondolas.filter((g) => g.tipo === "GO").reduce((a, g) => a + g.totalPrat, 0);
     const items = [
-      { label: "Módulos (totalizador)", value: t.modulos, hint: `${t.m13x40} × 1,30×0,40 + outros` },
-      { label: "Prateleiras", value: t.prateleiras, hint: `GO detalhadas: ${goPrat}` },
-      { label: "Braços", value: t.bracos.toLocaleString("pt-BR"), hint: `${t.aparadores || 0} anteparos · ${t.ganchos} ganchos` },
+      { label: "Módulos (totalizador)", raw: t.modulos, hint: `${t.m13x40} × 1,30×0,40 + outros` },
+      { label: "Prateleiras", raw: t.prateleiras, hint: `GO detalhadas: ${goPrat}` },
+      { label: "Braços", raw: t.bracos, hint: `${t.aparadores || 0} anteparos · ${t.ganchos} ganchos` },
       {
         label: "Equipamentos",
-        value: c.gondolas,
+        raw: c.gondolas,
         hint: `${c.go} GO · ${c.br} BR · ${c.ba || 0} BA · ${c.bp} BP · ${c.gp || 0} GP · ${c.ic || 0} IC · ${c.mh || 0} MH · ${c.ec || 0} EC`,
       },
     ];
     els.kpis.innerHTML = items
-      .map(
-        (i) => `<article class="kpi glass">
+      .map((i) => {
+        const fmt = Number(i.raw).toLocaleString("pt-BR");
+        return `<article class="kpi glass">
         <div class="label">${i.label}</div>
-        <div class="value">${i.value}</div>
+        <div class="value"><span data-contar="${i.raw}" data-casas="0">${fmt}</span></div>
         <div class="hint">${i.hint}</div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
     els.storeLabel.textContent = `${s.loja} · ${s.pavimento}`;
   }
