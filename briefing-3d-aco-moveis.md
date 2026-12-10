@@ -4,7 +4,7 @@ Fonte de verdade: Excel **09-09-26** (Adilson.Tati-comercial), aba **Mercadológ
 
 Sem vídeo de referência. O parque abaixo sai só do LJ01.
 
-Capa: `planograma/capa.html` (57 equipamentos, 14 check-outs sendo 5 self).
+Capa: `planograma/capa.html` (57 equipamentos, 14 check-outs + 5 self).
 
 ---
 
@@ -18,9 +18,9 @@ No **09-09 a coluna “Cesto vinhos” está zerada**.
 - Alcoólicos: parede **BA-03** (3 módulos), **sem** cesto de vinho.
 - Não desenhar BR-03 nem BR-04.
 
-### 2. PDVs / check-outs — 14, sendo 5 self
+### 2. PDVs / check-outs — 14 + 5 self
 
-**14 check-outs** em coluna à direita: **9 atendidos** (PDV 01–09) e **5 self-checkouts** (S01–S05). Os intercalados do material comercial **não** entram.
+**14 check-outs atendidos** (PDV 01–14) **mais 5 self-checkouts** (S01–S05) em coluna à direita. Total 19.
 
 ### 3. Perfumaria (GB)
 

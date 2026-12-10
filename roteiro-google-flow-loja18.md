@@ -31,7 +31,7 @@ Todo equipamento tem um código de **duas letras + número**.
 | **MS** | Mesa de salgados | Hortifruti |
 | **EC** | Expositor de carvão | Junto ao açougue |
 | **EX** | Expositor de ovos | Perto da entrada |
-| **PDV** | Check-out / caixa | Coluna direita, **14** unidades (**9** atendidos + **5** self) |
+| **PDV** | Check-out / caixa | Coluna direita, **14** atendidos + **5** self (19) |
 
 **Não existem neste planograma:** BR-03, BR-04, BR-06, BR-07, BR-08, BR-09, GC-01 (o carvão é **EC-01**).
 
@@ -133,7 +133,7 @@ MM-01 a MM-04 = 4 cubos de ponto extra entre GO e BR.
 
 ### Check-outs
 
-**14 PDVs**, sendo **9 atendidos** (01–09) e **5 self-checkouts** (S01–S05), em coluna à direita da área de vendas.
+**14 PDVs atendidos** (01–14) **mais 5 self-checkouts** (S01–S05), em coluna à direita da área de vendas. Total 19.
 
 ---
 
@@ -147,7 +147,7 @@ Supermarket Santa Cruz, Loja 18, 1º pavimento. Gere um walkthrough 3D do planog
 Câmera: travelling suave pela loja, ~2 minutos, começando na entrada / check-outs, depois hortifruti, mercearia central, perfumaria, bebidas, padaria, açougue e ilhas de congelados. Estilo fotorealista de mobiliário de supermercado (Aço Móveis), gôndolas vazias ou com pouco produto, iluminação de loja, overlay discreto “imagens meramente ilustrativas”.
 
 Layout obrigatório:
-- 14 check-outs em coluna à direita: 9 atendidos (PDV 01 a 09) e 5 self-checkouts (S01 a S05).
+- 14 check-outs atendidos (PDV 01 a 14) mais 5 self-checkouts (S01 a S05) em coluna à direita. Total 19.
 - 9 gôndolas centrais GO-09 no fundo até GO-01 na frente; altura 1,85 m, profundidade 0,40 m, módulos 1,30 m.
 - 4 gôndolas de perfumaria GB à direita das GO: altura 1,50 m, profundidade 0,35 m. GB-01 e GB-02 com 4 módulos em cada face; GB-03 e GB-04 com 3.
 - Bebidas no inferior esquerdo: duas ilhas longas BR-01 e BR-02 (8 módulos por face) e uma ilha menor BR-05 (4 por face), todas com 1,50 m de altura e 0,40 m de profundidade. Sem BR-03, BR-04, BR-09.
@@ -161,7 +161,7 @@ Layout obrigatório:
 Negativo / não fazer:
 - não modelar cestos de vinho
 - não usar gôndola de 1,85 m na perfumaria nem nas ilhas BR
-- não usar quantidade diferente de 14 PDVs (9 atendidos + 5 self)
+- não usar quantidade diferente de 14 PDVs atendidos + 5 self-checkouts
 - não fundir as 8 ilhas de congelados num único bloco de baús
 - não omitir EC-01
 - não desenhar BR-03, BR-04, BR-06 a BR-09, nem GC-01
