@@ -2,11 +2,10 @@
 
 Use este arquivo junto com:
 
-- o vídeo atual `SPK_28_VIDEO_01_LR.mp4`
 - a capa do planograma: https://planograma-loja-18.vercel.app/planograma/capa.html
-- o briefing visual: https://planograma-loja-18.vercel.app/planograma/briefing.html
+- a especificação: https://planograma-loja-18.vercel.app/planograma/briefing.html
 
-**Objetivo no Google Flow:** refazer o acabamento do 3D e gerar um **vídeo novo** que represente o planograma proposto (Excel 09-09-26, aba Mercadológico-LJ01). Cortes ignorado. SuperMarket Santa Cruz, 1º pavimento.
+**Fonte:** Excel 09-09-26, aba Mercadológico-LJ01. Cortes ignorado. SuperMarket Santa Cruz, 1º pavimento. **Não usar filme 3D anterior como referência.**
 
 O overlay “imagens meramente ilustrativas” pode permanecer, mas o layout, as alturas e as quantidades **têm de bater com os códigos abaixo**.
 
@@ -125,7 +124,7 @@ Comprimento visual proporcional ao número de módulos. Não um bloco genérico 
 
 MS-01, MS-02, MS-03 = mesas pequenas de salgados ao lado do hortifruti.  
 EX-01 = 8 módulos de ovos, perto da entrada.  
-MM-01 a MM-04 = 4 cubos de ponto extra entre GO e BR (já ok no vídeo atual).
+MM-01 a MM-04 = 4 cubos de ponto extra entre GO e BR.
 
 ### Açougue
 
@@ -138,28 +137,12 @@ MM-01 a MM-04 = 4 cubos de ponto extra entre GO e BR (já ok no vídeo atual).
 
 ---
 
-## 3. O que o vídeo atual erra (críticas para o Flow)
+## 3. Prompt para colar no Google Flow
 
-Partir do `SPK_28` e **corrigir**, não inventar outro layout.
-
-1. PDVs: o filme mostra ~8–11 caixas (placas 1, 4–7, 9–11) → passar para **16**.
-2. COSMÉTICOS: ilhas altas tipo GO 1,85 m → **GB a 1,50 m**; GB-01 e GB-02 com **4 módulos por face**.
-3. VINHOS: ilha alta com 4 níveis e cara de mercearia → **não** usar cesto de vinho; alcoólicos na **BA-03** de parede; BR só 1,50 m (BR-01, BR-02, BR-05).
-4. Congelados: 4–5 baús em linha → **8 ilhas IC** nas duas colunas e nos comprimentos da tabela.
-5. Hortifruti: 2 mesas grandes → **12 mesas MH**, MH-05/06 menores (3,00 × 1,20).
-6. Carvão: só mural → incluir **EC-01** no açougue.
-7. Padaria: garantir GP-01, GP-02, GP-03, BP-01…03, MQ-01, GS-01.
-
-Manter: identidade SuperMarket, iluminação, madeira/preto da Aço Móveis, 4 pontos extras MM, tom realista de loja.
-
----
-
-## 4. Prompt para colar no Google Flow
-
-Copie o bloco abaixo no Flow, anexe o vídeo SPK_28 e um print da capa.
+Copie o bloco abaixo no Flow e anexe um print da capa. Não anexar filme 3D anterior.
 
 ```text
-Supermarket Santa Cruz, Loja 18, 1º pavimento. Refaça o vídeo 3D do walkthrough a partir do filme anexado (SPK_28), corrigindo o layout para o planograma oficial 09-09-26.
+Supermarket Santa Cruz, Loja 18, 1º pavimento. Gere um walkthrough 3D do planograma oficial 09-09-26 (Mercadológico-LJ01). Não usar filme 3D anterior.
 
 Câmera: travelling suave pela loja, ~2 minutos, começando na entrada / check-outs, depois hortifruti, mercearia central, perfumaria, bebidas, padaria, açougue e ilhas de congelados. Estilo fotorealista de mobiliário de supermercado (Aço Móveis), gôndolas vazias ou com pouco produto, iluminação de loja, overlay discreto “imagens meramente ilustrativas”.
 
@@ -178,7 +161,7 @@ Layout obrigatório:
 Negativo / não fazer:
 - não modelar cestos de vinho
 - não usar gôndola de 1,85 m na perfumaria nem nas ilhas BR
-- não reduzir os PDVs para 7, 8 ou 11
+- não usar quantidade diferente de 16 PDVs
 - não fundir as 8 ilhas de congelados num único bloco de baús
 - não omitir EC-01
 - não desenhar BR-03, BR-04, BR-06 a BR-09, nem GC-01
@@ -186,12 +169,12 @@ Negativo / não fazer:
 
 ---
 
-## 5. Referências oficiais
+## 4. Referências oficiais
 
 | Peça | Link |
 | --- | --- |
 | Capa (planta com os códigos) | https://planograma-loja-18.vercel.app/planograma/capa.html |
 | Análise módulo a módulo | https://planograma-loja-18.vercel.app/planograma/index.html |
-| Briefing 3D (punch list + frames) | https://planograma-loja-18.vercel.app/planograma/briefing.html |
+| Especificação do parque | https://planograma-loja-18.vercel.app/planograma/briefing.html |
 
-No Flow: anexe este Markdown + o MP4 + um print da capa. Peça **um take contínuo** do walkthrough já corrigido, não um clipe genérico de supermercado.
+No Flow: anexe este Markdown + um print da capa. Peça **um take contínuo** do walkthrough segundo o LJ01, não um clipe genérico de supermercado e sem filme 3D anterior.

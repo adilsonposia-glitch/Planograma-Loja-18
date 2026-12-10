@@ -12,7 +12,7 @@ Planograma Loja 18 (Santa Cruz). Base: Excel **09-09-26** (Adilson.Tati-comercia
 - Perfumaria: GB-01 e GB-02 com **4+4** módulos (pedido da Tatiana já na planilha); GB-03/04 seguem 3+3.
 - Hortifruti: **MH-01…12**; MH-05/06 = 3,00 × 1,20.
 - Padaria: **GP-01 / GP-02 / GP-03**.
-- Briefing 3D da Aço Móveis virou **página no site**, com botão na capa (não mandar o `.md` cru).
+- Especificação do parque (LJ01) virou **página no site**, com botão na capa. Vídeo 3D **fora** das análises.
 
 ---
 
@@ -23,9 +23,9 @@ Um link só (a capa tem os dois botões):
 **Capa:** https://planograma-loja-18.vercel.app/planograma/capa.html
 
 - **Entrada** → análise gôndola a gôndola.
-- **Briefing 3D** → punch list para a Aço Móveis (imprimir / PDF no próprio navegador).
+- **Especificação** → parque do LJ01 (imprimir / PDF no próprio navegador). Sem vídeo.
 
-Direto no briefing: https://planograma-loja-18.vercel.app/planograma/briefing.html
+Direto na especificação: https://planograma-loja-18.vercel.app/planograma/briefing.html
 
 ---
 
@@ -37,4 +37,4 @@ Planograma Loja 18 — atualização 23/11 (base Excel 09-09-26)
 - BR-03/04 saíram; BR-05 (UHT) voltou; sem cestos de vinho
 - GB-01/02 com 4 módulos por face; 12 mesas de hortifruti
 - Capa: https://planograma-loja-18.vercel.app/planograma/capa.html
-- Briefing 3D (Aço Móveis): https://planograma-loja-18.vercel.app/planograma/briefing.html
+- Especificação (LJ01): https://planograma-loja-18.vercel.app/planograma/briefing.html
